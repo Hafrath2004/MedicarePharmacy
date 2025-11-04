@@ -1,0 +1,800 @@
+/* Global Styles */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* User Theme - Beautiful Teal/Cyan/Purple Gradient */
+body.user-theme,
+body:not(.admin-theme) {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #00d4ff 0%, #00b4db 25%, #00a8cc 50%, #667eea 75%, #764ba2 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Auth Theme Override (green/orange palette to match products site) */
+body.auth-theme {
+    background: linear-gradient(135deg, #1a5d1a 0%, #208220 35%, #2fa02f 60%, #ffb000 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 18s ease infinite;
+}
+
+body.auth-theme .logo-text {
+    background: linear-gradient(135deg, #1a5d1a 0%, #28a745 60%, #ffb000 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+body.auth-theme .logo-subtitle { color: #1a5d1a; opacity: 0.85; }
+
+/* Buttons & inputs for auth theme */
+body.auth-theme .btn-primary {
+    background: linear-gradient(135deg, #1a5d1a 0%, #208220 50%, #28a745 100%);
+}
+
+body.auth-theme .btn-primary:hover {
+    background: linear-gradient(135deg, #164b16 0%, #1d741d 50%, #239b23 100%);
+}
+
+body.auth-theme .form-group input:focus,
+body.auth-theme .form-group textarea:focus {
+    border-color: #1a5d1a;
+    box-shadow: 0 0 0 3px rgba(26, 93, 26, 0.2);
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Admin Theme - Beautiful Coral/Peach/Amber Gradient */
+body.admin-theme {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 25%, #ffa726 50%, #ffb74d 75%, #ffcc80 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Logo Styles */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    margin-bottom: 25px;
+    transition: transform 0.3s ease;
+    width: 100%;
+    justify-content: center;
+}
+
+.welcome-card .logo,
+.form-card .logo {
+    justify-content: center;
+}
+
+.dashboard-header .logo {
+    justify-content: flex-start;
+}
+
+.logo:hover {
+    transform: scale(1.02);
+}
+
+.logo-icon {
+    font-size: 42px;
+    line-height: 1;
+    display: block;
+    flex-shrink: 0;
+}
+
+.logo-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #00d4ff 0%, #00b4db 50%, #667eea 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+    margin: 0;
+    line-height: 1.2;
+    display: block;
+}
+
+body.admin-theme .logo-text {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 50%, #ffa726 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.logo-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: #00a8cc;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+    line-height: 1;
+    display: block;
+}
+
+body.admin-theme .logo-subtitle {
+    color: #ff8e53;
+}
+
+/* Cards */
+.welcome-card {
+    background: white;
+    border-radius: 10px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    margin-bottom: 20px;
+}
+
+.form-card {
+    background: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    margin: 20px auto;
+    max-width: 500px;
+    width: 100%;
+}
+
+/* Page theme (apply green site palette on content pages) */
+/* Force override the default user-theme gradient for pages using page-theme */
+body.user-theme.page-theme,
+body.page-theme {
+    background: #f5f7f2 !important; /* light neutral background */
+    background-image: none !important;
+    animation: none !important;
+}
+
+body.page-theme .logo-text {
+    background: linear-gradient(135deg, #1a5d1a 0%, #28a745 60%, #ffb000 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+body.page-theme .btn-primary,
+body.page-theme .btn-info,
+body.page-theme .btn-secondary {
+    background: linear-gradient(135deg, #1a5d1a 0%, #208220 50%, #28a745 100%);
+}
+
+body.page-theme .btn-primary:hover,
+body.page-theme .btn-info:hover,
+body.page-theme .btn-secondary:hover {
+    background: linear-gradient(135deg, #164b16 0%, #1d741d 50%, #239b23 100%);
+}
+
+.welcome-card h1 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 10px;
+    font-family: 'Poppins', sans-serif;
+}
+
+body.user-theme .welcome-card h1 {
+    background: linear-gradient(135deg, #00d4ff 0%, #00b4db 50%, #667eea 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+body.admin-theme .welcome-card h1 {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 50%, #ffa726 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.welcome-card p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.form-card h2 {
+    color: #333;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 24px;
+    font-family: 'Poppins', sans-serif;
+}
+
+body.user-theme .form-card h2 {
+    background: linear-gradient(135deg, #00d4ff 0%, #00b4db 50%, #667eea 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+body.admin-theme .form-card h2 {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 50%, #ffa726 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Buttons */
+.button-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #00d4ff 0%, #00b4db 50%, #667eea 100%);
+    color: white;
+    border: none;
+}
+
+body.user-theme .btn-primary {
+    background: linear-gradient(135deg, #00d4ff 0%, #00b4db 50%, #667eea 100%);
+}
+
+body.admin-theme .btn-primary {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 50%, #ffa726 100%);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+body.user-theme .btn-primary:hover {
+    background: linear-gradient(135deg, #00b4db 0%, #00a8cc 50%, #5568d3 100%);
+}
+
+body.admin-theme .btn-primary:hover {
+    background: linear-gradient(135deg, #ff5252 0%, #ff7043 50%, #ff9800 100%);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #00e5ff 0%, #00bcd4 50%, #00a8cc 100%);
+    color: white;
+    border: none;
+}
+
+body.user-theme .btn-secondary {
+    background: linear-gradient(135deg, #00e5ff 0%, #00bcd4 50%, #00a8cc 100%);
+}
+
+body.admin-theme .btn-secondary {
+    background: linear-gradient(135deg, #ff8a80 0%, #ffab91 50%, #ffcc80 100%);
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+body.user-theme .btn-secondary:hover {
+    background: linear-gradient(135deg, #00bcd4 0%, #0097a7 50%, #00838f 100%);
+}
+
+body.admin-theme .btn-secondary:hover {
+    background: linear-gradient(135deg, #ff7043 0%, #ff8a65 50%, #ffb74d 100%);
+}
+
+.btn-success {
+    background: #28a745;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+    transform: translateY(-2px);
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #00e5ff 0%, #00bcd4 50%, #00a8cc 100%);
+    color: white;
+    border: none;
+}
+
+body.user-theme .btn-info {
+    background: linear-gradient(135deg, #00e5ff 0%, #00bcd4 50%, #00a8cc 100%);
+}
+
+body.admin-theme .btn-info {
+    background: linear-gradient(135deg, #ff8a80 0%, #ffab91 50%, #ffcc80 100%);
+}
+
+.btn-info:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+body.user-theme .btn-info:hover {
+    background: linear-gradient(135deg, #00bcd4 0%, #0097a7 50%, #00838f 100%);
+}
+
+body.admin-theme .btn-info:hover {
+    background: linear-gradient(135deg, #ff7043 0%, #ff8a65 50%, #ffb74d 100%);
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 500;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="date"],
+.form-group input[type="number"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+}
+
+body.user-theme .form-group input:focus,
+body.user-theme .form-group textarea:focus {
+    border-color: #00d4ff;
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.2);
+}
+
+body.admin-theme .form-group input:focus,
+body.admin-theme .form-group textarea:focus {
+    border-color: #ff6b6b;
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 5px;
+    color: #666;
+    font-size: 14px;
+}
+
+/* Alerts */
+.alert {
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.alert-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+/* Dashboard */
+.dashboard-header {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.dashboard-header h1 {
+    color: #333;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body.user-theme .dashboard-header h1 {
+    background: linear-gradient(135deg, #00d4ff 0%, #00b4db 50%, #667eea 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+body.admin-theme .dashboard-header h1 {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 50%, #ffa726 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.dashboard-nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    background: #dc3545;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 8px;
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+/* Prescriptions Grid */
+.prescriptions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.prescription-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.prescription-card h3 {
+    color: #333;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    font-family: 'Poppins', sans-serif;
+}
+
+body.user-theme .prescription-card h3 {
+    background: linear-gradient(135deg, #00d4ff 0%, #00b4db 50%, #667eea 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    border-bottom: 3px solid #00d4ff;
+}
+
+body.admin-theme .prescription-card h3 {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 50%, #ffa726 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    border-bottom: 3px solid #ff6b6b;
+}
+
+.prescription-card p {
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.prescription-card strong {
+    color: #333;
+}
+
+/* Status */
+.status-pending {
+    color: #ffc107;
+    font-weight: bold;
+}
+
+.status-accepted {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.status-rejected {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+/* Prescription Images */
+.prescription-images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.prescription-img {
+    max-width: 150px;
+    max-height: 150px;
+    border-radius: 5px;
+    border: 2px solid #e0e0e0;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.prescription-img:hover {
+    transform: scale(1.1);
+}
+
+/* Quotation */
+.quotation-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #e0e0e0;
+}
+
+.quotation-section h4 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.quotation-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+
+.quotation-table th,
+.quotation-table td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.quotation-table th {
+    background: #f8f9fa;
+    font-weight: bold;
+    color: #333;
+}
+
+.quotation-table tfoot th {
+    color: white;
+}
+
+body.user-theme .quotation-table tfoot th {
+    background: linear-gradient(135deg, #00d4ff 0%, #00b4db 50%, #667eea 100%);
+}
+
+body.admin-theme .quotation-table tfoot th {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 50%, #ffa726 100%);
+}
+
+.quotation-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.status-message {
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    margin-top: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.no-quotation {
+    color: #999;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+.no-data {
+    text-align: center;
+    padding: 40px;
+    background: white;
+    border-radius: 10px;
+    color: #666;
+    font-size: 18px;
+}
+
+/* Image Upload */
+.image-upload-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.image-upload-item {
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    border: 2px dashed #e0e0e0;
+}
+
+.image-upload-item label {
+    display: block;
+    margin-bottom: 10px;
+    color: #333;
+    font-weight: 500;
+}
+
+.image-upload-item input[type="file"] {
+    width: 100%;
+    padding: 8px;
+}
+
+/* Drug Row */
+.drug-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 5px;
+}
+
+.drug-row .form-group {
+    margin-bottom: 0;
+}
+
+/* Notifications */
+.notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.notification-card {
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+body.user-theme .notification-card {
+    border-left: 4px solid #00d4ff;
+}
+
+body.admin-theme .notification-card {
+    border-left: 4px solid #ff6b6b;
+}
+
+.notification-card.unread {
+    border-left-color: #dc3545;
+    background: #fff5f5;
+}
+
+.notification-card p {
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.notification-card small {
+    color: #999;
+}
+
+/* Text Utilities */
+.text-center {
+    text-align: center;
+}
+
+.text-center a {
+    text-decoration: none;
+    font-weight: 600;
+}
+
+body.user-theme .text-center a {
+    background: linear-gradient(135deg, #00d4ff 0%, #00b4db 50%, #667eea 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+body.admin-theme .text-center a {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 50%, #ffa726 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.text-center a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .form-card {
+        padding: 20px;
+        margin: 10px;
+        max-width: calc(100% - 20px);
+    }
+    
+    .prescriptions-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .drug-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .image-upload-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    body {
+        padding: 10px;
+    }
+    
+    .logo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .logo-icon {
+        font-size: 32px;
+    }
+    
+    .logo-text {
+        font-size: 22px;
+    }
+    
+    .logo-subtitle {
+        font-size: 10px;
+    }
+}
+
+/* Prescription Actions */
+.prescription-actions {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #e0e0e0;
+}
+
